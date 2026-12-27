@@ -1,0 +1,6 @@
+
+[group('bff')]
+[doc('Start bff development server')]
+dev:
+  bun --watch src/main.ts
+  

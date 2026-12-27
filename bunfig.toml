@@ -1,0 +1,19 @@
+[install]
+linker = "isolated"
+globalStore = true
+auto = "disable"
+
+[fmt]
+printWidth = 100
+singleQuote = true
+semi = true
+trailingComma = "all"
+sortImports = true
+sortPackageJson = true
+sortTailwindcss = true
+ignorePatterns = [
+  "**/storybook.requires.ts",
+  "**/uniwind-types.d.ts",
+  "packages/data/mock/.postman/**",
+  "packages/data/mock/postman/**",
+]

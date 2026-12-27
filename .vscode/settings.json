@@ -1,0 +1,7 @@
+{
+  "json.schemaDownload.enable": true,
+  "editor.defaultFormatter": "altruist-chang.picode-ext",
+  "[jsonc]": {
+    "editor.defaultFormatter": "altruist-chang.picode-ext"
+  }
+}
