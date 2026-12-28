@@ -1,11 +1,18 @@
 import express from 'express';
+import { C } from '~bff/configs/constants';
 
 const app = express();
 
-app.get('/', (req, res) => {
-  res.send('Hi bff');
+app.get('/', (_, res) => res.redirect('/healthz'));
+
+app.get('/healthz', (_req, res) => {
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    environment: C.env.ENVIRONMENT,
+  });
 });
 
-app.listen(3000, () => {
-  console.log('Server is running on port 3000');
+app.listen(C.env.PORT, () => {
+  console.log(`🚀 Server is running: http://localhost:${C.env.PORT}`);
 });
