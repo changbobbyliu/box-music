@@ -1,0 +1,98 @@
+# Local development only. PostgreSQL is included in every profile.
+name: box-music
+
+services:
+  postgres:
+    image: postgres:18.7-alpine3.25
+    container_name: box-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:?Set DB_USER in ops/.env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in ops/.env}
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME in ops/.env}
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      # Runs once on a fresh volume, before the TCP listener becomes ready.
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+
+  keycloak:
+    profiles: [keycloak, bff]
+    build: ../apps/box-keycloak
+    command: start-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      KC_HEALTH_ENABLED: "true"
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/authdb
+      KC_DB_SCHEMA: kc
+      KC_DB_USERNAME: ${DB_USER:?Set DB_USER in ops/.env}
+      KC_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in ops/.env}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in ops/.env}
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          { printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&0; grep -q 'HTTP/1.0 200'; } 0<>/dev/tcp/127.0.0.1/9000
+      interval: 5s
+      timeout: 3s
+      start_period: 60s
+      retries: 12
+    develop:
+      watch:
+        - action: rebuild
+          path: ../apps/box-keycloak
+          include:
+            - src/**
+            - "*.gradle.kts"
+            - gradle.properties
+            - Dockerfile
+
+  bff:
+    profiles: [bff]
+    build:
+      context: ..
+      dockerfile: apps/box-bff/Dockerfile.local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      ENVIRONMENT: local
+      # Keep migrations and API requests on the local Compose network.
+      DB_URI: postgresql://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}
+    develop:
+      watch:
+        - action: sync
+          path: ../apps/box-bff/src
+          target: /app/apps/box-bff/src
+        - action: rebuild
+          path: ..
+          include:
+            - package.json
+            - bun.lock
+            - bunfig.toml
+            - tsconfig.json
+            - apps/box-bff/package.json
+            - apps/box-bff/Dockerfile.local
+            - apps/box-bff/drizzle.config.ts
+            - apps/box-bff/drizzle/**
+
+volumes:
+  postgres_data:

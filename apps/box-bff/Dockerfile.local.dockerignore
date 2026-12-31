@@ -1,0 +1,10 @@
+**
+!package.json
+!bun.lock
+!bunfig.toml
+!tsconfig.json
+!apps/box-bff/package.json
+!apps/box-bff/drizzle.config.ts
+!apps/box-bff/drizzle/**
+!apps/box-bff/src/**
+**/.env*

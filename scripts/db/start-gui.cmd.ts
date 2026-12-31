@@ -2,6 +2,13 @@ const dbUrl = process.env.DB_URI;
 
 if (!dbUrl) throw new Error('DB_URI is not set');
 
+// Inside pgweb, localhost points to the container itself.
+const url = new URL(dbUrl);
+if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+  url.hostname = 'host.docker.internal';
+  if (!url.searchParams.has('sslmode')) url.searchParams.set('sslmode', 'disable');
+}
+
 const childProcess = Bun.spawn(
   [
     'docker',
@@ -18,7 +25,7 @@ const childProcess = Bun.spawn(
   {
     env: {
       ...process.env,
-      PGWEB_DATABASE_URL: dbUrl,
+      PGWEB_DATABASE_URL: url.href,
     },
     stdout: 'pipe',
   },

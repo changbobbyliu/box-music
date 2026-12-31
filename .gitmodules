@@ -1,0 +1,3 @@
+[submodule "apps/box-keycloak"]
+	path = apps/box-keycloak
+	url = git@github.com:offer-in/box-keycloak.git

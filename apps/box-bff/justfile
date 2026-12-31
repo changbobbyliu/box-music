@@ -1,6 +1,4 @@
-
 [group('bff')]
 [doc('Start bff development server')]
 dev:
-  bun --watch src/main.ts
-  
+  bun --env-file=../../ops/.env --env-file=.env.local --watch src/main.ts

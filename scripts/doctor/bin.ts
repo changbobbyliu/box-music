@@ -1,6 +1,8 @@
 import { join } from 'node:path';
 import { styleText } from 'node:util';
 
+import { checkEnv } from './check-env.ts';
+
 const root = join(import.meta.dir, '../..');
 const pkg = await Bun.file(join(root, 'package.json')).json();
 const toolVersions = await Bun.file(join(root, '.tool-versions')).text();
@@ -21,12 +23,16 @@ const checks = [
   { name: 'typescript', found: process.versions.typescript, want: pkg.catalog?.typescript },
 ];
 
+function report(name: string, ok: boolean, message: string) {
+  if (!ok) process.exitCode = 1;
+  const mark = ok ? styleText('green', '✓') : styleText('red', '✗');
+  console.log(`${mark} ${name.padEnd(12)}${message}`);
+}
+
 for (const { name, found, want } of checks) {
   const ok = Boolean(found && want && Bun.semver.satisfies(found, want));
-  if (!ok) process.exitCode = 1;
-
-  const mark = ok ? styleText('green', '✓') : styleText('red', '✗');
-  console.log(
-    `${mark} ${name.padEnd(12)}${(found ?? 'missing').padEnd(10)}want ${want ?? 'no version set'}`,
-  );
+  report(name, ok, `${(found ?? 'missing').padEnd(10)}want ${want ?? 'no version set'}`);
 }
+
+const env = await checkEnv(root);
+report('ops/.env', env.ok, env.message);

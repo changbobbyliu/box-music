@@ -14,6 +14,20 @@ doctor:
 
 [group('db')]
 [doc('Run database commands. Ex: `just db gui`')]
-[arg('cmd', pattern='gui', help='gui')]
+[arg('cmd', pattern='gui|migrate|reset', help='gui | migrate | reset (erase local PostgreSQL data)')]
 db cmd:
-  @bun scripts/db/bin.ts {{cmd}}
+  @bun --env-file=ops/.env scripts/db/bin.ts {{cmd}}
+
+compose := "docker compose --env-file ops/.env -f ops/docker-compose.yml"
+
+[group('apps')]
+[doc('Start local PostgreSQL or watch a development profile')]
+[arg('profile', pattern='db|keycloak|bff', help='db | keycloak | bff (includes Keycloak and db)')]
+up profile='db':
+  {{compose}} {{ if profile == 'db' { 'up -d --wait postgres' } else { '--profile ' + profile + ' up --build --watch' } }}
+
+[group('apps')]
+[doc('Stop local services, keeping data. Ex: `just down` or `just down keycloak`')]
+[arg('profile', pattern='db|keycloak|bff', help='db | keycloak | bff (includes Keycloak and db)')]
+down profile='db':
+  {{compose}} {{ if profile == 'db' { 'stop postgres' } else { '--profile ' + profile + ' stop' } }}

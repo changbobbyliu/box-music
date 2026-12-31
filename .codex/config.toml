@@ -1,0 +1,8 @@
+[mcp_servers.aiven]
+# Aiven uses separate OAuth issuer and sign-in hosts. Let mcp-remote handle login.
+command = "npx"
+args = [
+  "-y", "mcp-remote@0.21.1", "https://mcp.aiven.live/mcp",
+  "--transport", "http-only", "--auth-timeout", "180",
+]
+startup_timeout_sec = 210

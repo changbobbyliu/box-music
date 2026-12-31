@@ -1,0 +1,14 @@
+FROM oven/bun:1.5.0
+WORKDIR /app
+
+COPY package.json bun.lock bunfig.toml ./
+COPY apps/box-bff/package.json apps/box-bff/
+RUN bun install --frozen-lockfile
+
+COPY tsconfig.json ./
+WORKDIR /app/apps/box-bff
+COPY apps/box-bff/drizzle.config.ts ./
+COPY apps/box-bff/drizzle ./drizzle
+COPY apps/box-bff/src ./src
+
+CMD ["sh", "-ec", "bun --no-env-file ./node_modules/drizzle-kit/bin.cjs migrate && exec bun --no-env-file --watch src/main.ts"]
