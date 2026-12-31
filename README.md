@@ -20,7 +20,9 @@ For the full Compose watch workflow, initialize Keycloak with `git submodule upd
 
 Connect the GitHub `main` branch with the Node.js runtime. Leave Root Directory empty so Bun can resolve workspace dependencies and TypeScript aliases.
 
-- Build with `bun install --frozen-lockfile --production` and start with `bun --no-env-file apps/box-bff/src/main.ts`.
+- Build with `bun install --frozen-lockfile --production && cd apps/box-bff && bun run build`.
+- Start with `cd apps/box-bff && bun run start`. Keep the minified `dist/main.js` and its bytecode cache `dist/main.js.jsc` together.
 - Set `BUN_VERSION=1.5.0`, `NODE_ENV=production` and `ENVIRONMENT=staging`. Render supplies `PORT`.
+- Set `BUN_INSTALL_GLOBAL_STORE=0` so installed packages stay inside the Render build directory.
 - Store the read-only PostgreSQL URI with `sslmode=verify-full` in `DB_URI` and the Aiven project CA in `DB_CA_CERT` (PEM). Apply migrations separately.
 - Use `/healthz` for liveness and `/feature-flags` to verify database access. Flag data is publicly readable, so keep sensitive information out of it.
