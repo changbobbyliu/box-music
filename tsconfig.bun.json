@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["apps/box-bff", "scripts"],
+  "exclude": ["**/node_modules", "**/dist"]
+}

@@ -6,3 +6,7 @@ args = [
   "--transport", "http-only", "--auth-timeout", "180",
 ]
 startup_timeout_sec = 210
+
+[mcp_servers.heroui-native]
+command = "npx"
+args = ["-y", "@heroui/native-mcp@1.2.0"]

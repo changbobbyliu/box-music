@@ -1,0 +1,9 @@
+/*
+ * Import from the app's global.css after `tailwindcss`, `uniwind` and `heroui-native/styles`.
+ * Use a relative path: Uniwind has to read the extra themes before Tailwind compiles them, and it
+ * only does that for relative imports.
+ */
+@import './theme/themes.css';
+
+/* Lets apps pick up the class names used in this package. */
+@source '.';

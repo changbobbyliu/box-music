@@ -1,0 +1,14 @@
+[group('mobile')]
+[doc('Build and open the app on an iOS simulator. Ex: `just mobile ios "iPhone Duo"`')]
+ios device='iPhone Duo':
+  bun run ios --device {{quote(device)}}
+
+[group('mobile')]
+[doc('Build and open the app on an Android emulator')]
+android:
+  bun run android
+
+[group('mobile')]
+[doc('Start Metro for an app that is already installed')]
+dev:
+  bun run start

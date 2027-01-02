@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Box UI",
+    "slug": "box-ui",
+    "version": "0.0.1",
+    "scheme": "boxui",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "userInterfaceStyle": "automatic",
+      "bundleIdentifier": "com.boobareth.boxui",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.boobareth.boxui",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      }
+    },
+    "plugins": ["expo-font"]
+  }
+}

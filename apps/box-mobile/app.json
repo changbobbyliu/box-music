@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Box Music",
+    "slug": "box-music",
+    "version": "0.0.1",
+    "scheme": "boxmusic",
+    "orientation": "default",
+    "icon": "../../packages/ui/assets/icon.png",
+    "ios": {
+      "userInterfaceStyle": "automatic",
+      "bundleIdentifier": "com.boobareth.boxmusic",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.boobareth.boxmusic",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "../../packages/ui/assets/adaptive-icon.png"
+      }
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

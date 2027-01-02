@@ -1,0 +1,12 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "types": ["expo/types"],
+    "composite": true,
+    "noEmit": false,
+    "outDir": "dist"
+  },
+  "include": ["src", ".rnstorybook/**/*"]
+}

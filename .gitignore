@@ -31,3 +31,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 
 temporary
+# expo
+.expo
+apps/box-mobile/ios
+apps/box-mobile/android
+packages/ui/ios
+packages/ui/android

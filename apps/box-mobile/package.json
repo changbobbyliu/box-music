@@ -1,0 +1,36 @@
+{
+  "name": "@boobareth/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "start": "expo start"
+  },
+  "dependencies": {
+    "@boobareth/ui": "workspace:*",
+    "expo": "catalog:",
+    "expo-constants": "~58.0.16",
+    "expo-font": "catalog:",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-symbols": "catalog:",
+    "heroui-native": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:",
+    "react-native-gesture-handler": "catalog:",
+    "react-native-reanimated": "catalog:",
+    "react-native-safe-area-context": "catalog:",
+    "react-native-screens": "catalog:",
+    "react-native-svg": "catalog:",
+    "react-native-worklets": "catalog:",
+    "tailwindcss": "catalog:",
+    "uniwind": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:expo"
+  }
+}

@@ -29,5 +29,11 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
-  }
+  },
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.bun.json" },
+    { "path": "./packages/ui" },
+    { "path": "./apps/box-mobile" }
+  ]
 }

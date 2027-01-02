@@ -1,0 +1,14 @@
+[group('ui')]
+[doc('Build and open Storybook on an iOS simulator. Ex: `just ui ios "iPhone Duo"`')]
+ios device='iPhone Duo':
+  bun run ios --device {{quote(device)}}
+
+[group('ui')]
+[doc('Build and open Storybook on an Android emulator')]
+android:
+  bun run android
+
+[group('ui')]
+[doc('Start Metro for a Storybook that is already installed')]
+dev:
+  bun run start

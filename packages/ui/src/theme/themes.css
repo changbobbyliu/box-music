@@ -1,0 +1,109 @@
+/*
+ * Extra themes. `light` and `dark` come from heroui-native/styles.
+ * Every theme must define the same variables as heroui-native's variables.css.
+ */
+@layer theme {
+  :root {
+    /* Dark, blue */
+    @variant ocean {
+      --background: oklch(0.17 0.035 235);
+      --foreground: oklch(0.96 0.01 220);
+
+      --surface: oklch(0.23 0.045 235);
+      --surface-foreground: var(--foreground);
+      --surface-secondary: oklch(0.27 0.045 235);
+      --surface-secondary-foreground: var(--foreground);
+      --surface-tertiary: oklch(0.31 0.045 235);
+      --surface-tertiary-foreground: var(--foreground);
+
+      --overlay: oklch(0.25 0.045 235);
+      --overlay-foreground: var(--foreground);
+      --backdrop: oklch(0% 0 0 / 40%);
+
+      --muted: oklch(0.75 0.035 225);
+      --default: oklch(0.31 0.045 235);
+      --default-foreground: var(--foreground);
+      --fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+      --fill-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+
+      --accent: oklch(0.8 0.13 200);
+      --accent-foreground: oklch(0.2 0.04 235);
+
+      --field-background: oklch(0.23 0.045 235);
+      --field-foreground: var(--foreground);
+      --field-placeholder: var(--muted);
+      --field-border: transparent;
+
+      --success: oklch(0.78 0.16 160);
+      --success-foreground: oklch(0.2 0.04 235);
+      --warning: oklch(0.83 0.14 85);
+      --warning-foreground: oklch(0.2 0.04 235);
+      --danger: oklch(0.68 0.19 20);
+      --danger-foreground: oklch(0.15 0.03 20);
+
+      --segment: oklch(0.4 0.05 235);
+      --segment-foreground: var(--foreground);
+
+      --border: oklch(0.34 0.045 235);
+      --separator: oklch(0.42 0.045 235);
+      --focus: var(--accent);
+      --link: var(--accent);
+
+      --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+      --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+      --field-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    /* Light, warm */
+    @variant sunset {
+      --background: oklch(0.965 0.02 65);
+      --foreground: oklch(0.27 0.05 35);
+
+      --surface: oklch(0.99 0.008 70);
+      --surface-foreground: var(--foreground);
+      --surface-secondary: oklch(0.945 0.025 60);
+      --surface-secondary-foreground: var(--foreground);
+      --surface-tertiary: oklch(0.92 0.03 55);
+      --surface-tertiary-foreground: var(--foreground);
+
+      --overlay: oklch(0.99 0.008 70);
+      --overlay-foreground: var(--foreground);
+      --backdrop: oklch(0% 0 0 / 20%);
+
+      --muted: oklch(0.5 0.05 40);
+      --default: oklch(0.925 0.03 58);
+      --default-foreground: var(--foreground);
+      --fill: color-mix(in oklab, var(--foreground) 6%, transparent);
+      --fill-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
+
+      --accent: oklch(0.55 0.19 32);
+      --accent-foreground: oklch(0.99 0.008 70);
+
+      --field-background: oklch(0.99 0.008 70);
+      --field-foreground: var(--foreground);
+      --field-placeholder: var(--muted);
+      --field-border: transparent;
+
+      --success: oklch(0.7 0.16 150);
+      --success-foreground: oklch(0.22 0.04 150);
+      --warning: oklch(0.79 0.15 75);
+      --warning-foreground: oklch(0.27 0.05 35);
+      --danger: oklch(0.54 0.21 15);
+      --danger-foreground: oklch(0.99 0.008 70);
+
+      --segment: oklch(0.99 0.008 70);
+      --segment-foreground: var(--foreground);
+
+      --border: oklch(0.88 0.03 55);
+      --separator: oklch(0.8 0.035 50);
+      --focus: var(--accent);
+      --link: var(--accent);
+
+      --surface-shadow: 0 0 0 1px rgba(80, 30, 0, 0.06), 0 1px 2px 0 rgba(80, 30, 0, 0.06);
+      --overlay-shadow:
+        0 2px 8px 0 rgba(80, 30, 0, 0.03), 0 -6px 12px 0 rgba(80, 30, 0, 0.02),
+        0 14px 28px 0 rgba(80, 30, 0, 0.05);
+      --field-shadow: 0 0 0 1px rgba(80, 30, 0, 0.06), 0 1px 2px 0 rgba(80, 30, 0, 0.06);
+    }
+  }
+}

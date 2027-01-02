@@ -7,6 +7,14 @@ help:
 [doc('Run bff commands')]
 mod bff 'apps/box-bff/justfile'
 
+[group('apps')]
+[doc('Run mobile app commands')]
+mod mobile 'apps/box-mobile/justfile'
+
+[group('apps')]
+[doc('Run UI Storybook commands')]
+mod ui 'packages/ui/justfile'
+
 [group('workspace')]
 [doc('Run environment and workspace health checks (toolchain version, etc.). Ex: `just doctor`')]
 doctor:
