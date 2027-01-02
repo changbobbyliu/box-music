@@ -1,0 +1,6 @@
+interface:
+  display_name: 'Box Review'
+  short_description: 'Review Box Music changes one finding at a time'
+  default_prompt: 'Use $box-review to review my staged Box Music changes.'
+policy:
+  allow_implicit_invocation: false
